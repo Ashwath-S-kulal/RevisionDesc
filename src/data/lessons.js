@@ -124,11 +124,11 @@ FOREIGN KEY (dept_id) REFERENCES dept(id)`,
           blocks: [
             {
               label: 'Map',
-              code: `DDL (Data Definition Language) Structure: CREATE, ALTER, DROP, TRUNCATE
-DQL (Data Query Language) Read: SELECT
-DML (Data Manipulation Language) Data: INSERT, UPDATE, DELETE
-DCL (Data Control Language) Access: GRANT, REVOKE
-TCL (Transaction Control Language) Transaction: COMMIT, ROLLBACK, SAVEPOINT`,
+              code: `DDL (Data Definition Language)      – Structure: CREATE, ALTER, DROP, TRUNCATE
+                     DQL (Data Query Language)           – Read: SELECT
+                     DML (Data Manipulation Language)    – Data: INSERT, UPDATE, DELETE
+                     DCL (Data Control Language)         – Access: GRANT, REVOKE
+                     TCL (Transaction Control Language)  – Transaction: COMMIT, ROLLBACK, SAVEPOINT`,
             },
           ],
           takeaways: [
