@@ -1,0 +1,73 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* Light — crisp white surfaces, subtle neutral hairlines, charcoal text */
+  :root {
+    --page: 250 250 250; /* #FAFAFA */
+    --surface: 255 255 255; /* #FFFFFF */
+    --raised: 244 244 245; /* #F4F4F5 */
+    --line: 228 228 231; /* #E4E4E7 */
+    --linestrong: 212 212 216; /* #D4D4D8 */
+    --ink: 24 24 27; /* #18181B */
+    --soft: 82 82 91; /* #52525B */
+    --dim: 161 161 170; /* #A1A1AA */
+    --brand: 37 99 235; /* blue-600 */
+  }
+
+  /* Dark — rich zinc surfaces, fine zinc hairlines, off-white text */
+  .dark {
+    --page: 9 9 11; /* #09090B */
+    --surface: 24 24 27; /* #18181B */
+    --raised: 39 39 42; /* #27272A */
+    --line: 39 39 42; /* #27272A */
+    --linestrong: 63 63 70; /* #3F3F46 */
+    --ink: 250 250 250; /* #FAFAFA */
+    --soft: 161 161 170; /* #A1A1AA */
+    --dim: 113 113 122; /* #71717A */
+    --brand: 96 165 250; /* blue-400 */
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-page font-sans text-[14px] leading-[1.65] text-ink;
+  }
+
+  ::selection {
+    background: rgb(var(--brand) / 0.18);
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(var(--linestrong)) transparent;
+  }
+
+  :focus-visible {
+    outline: 2px solid rgb(var(--brand) / 0.7);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  /* tiny uppercase section label — the editorial overline */
+  .overline-label {
+    @apply text-[10px] font-semibold uppercase tracking-[0.14em] text-dim;
+  }
+
+  .kbd {
+    @apply inline-flex h-5 min-w-[1.25rem] items-center justify-center rounded border border-line bg-surface px-1 font-mono text-[10px] text-soft;
+  }
+
+  .iconbtn {
+    @apply inline-flex h-8 shrink-0 items-center gap-1.5 rounded-md border border-line bg-surface px-2 text-[12px] font-medium text-soft transition-colors hover:border-linestrong hover:text-ink;
+  }
+
+  .iconbtn-primary {
+    @apply inline-flex h-8 shrink-0 items-center gap-1.5 rounded-md border border-ink bg-ink px-2.5 text-[12px] font-medium text-page transition-opacity hover:opacity-85;
+  }
+}
