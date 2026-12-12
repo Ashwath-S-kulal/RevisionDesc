@@ -1,3 +1,4 @@
+
 import CodeBlock from './CodeBlock'
 import StatusBadge from './StatusBadge'
 import { IconArrowRight, IconChevronLeft, IconChevronRight, IconEye, IconEyeOff } from './icons'
@@ -5,7 +6,7 @@ import { IconArrowRight, IconChevronLeft, IconChevronRight, IconEye, IconEyeOff 
 function Card({ label, accent = false, children }) {
   return (
     <section
-      className={`rounded-xl border p-4 md:p-5 ${
+      className={`rounded-xl border p-4 md:p-5 my-5 ${
         accent
           ? 'border-amber-300/70 bg-amber-50/70 dark:border-amber-400/25 dark:bg-amber-400/[0.06]'
           : 'border-line bg-surface'
