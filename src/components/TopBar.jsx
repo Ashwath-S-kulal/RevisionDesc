@@ -27,6 +27,7 @@ export default function TopBar({
   hasCustom,
   counts,
   onSelectTopic,
+  onNavigateHome,
   matches,
 }) {
   const boxRef = useRef(null)
@@ -64,13 +65,17 @@ export default function TopBar({
 
       {/* Brand */}
       <div className="flex shrink-0 items-center gap-2.5">
-        
-        <span className="flex items-baseline gap-2">
+        <button
+          type="button"
+          onClick={onNavigateHome}
+          className="flex items-baseline gap-2 text-left"
+          aria-label="Go to home"
+        >
           <span className="text-[13px] font-semibold tracking-tight text-ink">Revision Desk</span>
           <span className="hidden text-[10px] uppercase tracking-[0.14em] text-dim lg:inline">
             SQL × Git
           </span>
-        </span>
+        </button>
       </div>
 
       {!focus && (

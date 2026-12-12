@@ -132,6 +132,12 @@ export const IconBranch = (p) => (
   </Svg>
 )
 
+export const IconCode = (p) => (
+  <Svg {...p}>
+    <path d="m8 8-4 4 4 4m8-8 4 4-4 4m-2-11-4 14" />
+  </Svg>
+)
+
 export const IconTarget = (p) => (
   <Svg {...p}>
     <circle cx="12" cy="12" r="8.5" />
@@ -152,4 +158,5 @@ export const IconArrowRight = (p) => (
   </Svg>
 )
 
-export const TrackIcon = ({ icon, ...p }) => (icon === 'git' ? <IconBranch {...p} /> : <IconDatabase {...p} />)
+export const TrackIcon = ({ icon, ...p }) =>
+  icon === 'git' ? <IconBranch {...p} /> : icon === 'python' ? <IconCode {...p} /> : <IconDatabase {...p} />

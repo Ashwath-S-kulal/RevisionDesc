@@ -84,6 +84,13 @@ export default function App() {
     setDrawer(false)
   }
 
+  const navigateHome = () => {
+    setActiveId(null)
+    setQuery('')
+    setDrawer(false)
+    setFocus(false)
+  }
+
   const startTrack = (track) => {
     const flat = trackTopics(track)
     const firstOpen = flat.find((x) => statuses[x.topic.id] !== 'Confident') || flat[0]
@@ -155,6 +162,7 @@ export default function App() {
         counts={counts}
         matches={matches}
         onSelectTopic={selectTopic}
+        onNavigateHome={navigateHome}
       />
 
       <div className="flex min-h-0 flex-1">

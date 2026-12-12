@@ -17,6 +17,28 @@ function Card({ label, accent = false, children }) {
   )
 }
 
+function getCheatsheetSections(text) {
+  const lines = text.split('\n')
+  const starts = []
+
+  for (let i = 0; i < lines.length - 1; i += 1) {
+    if (/^\d+\.\s/.test(lines[i]) && /^-+$/.test(lines[i + 1])) {
+      starts.push({ index: i, title: lines[i].replace(/^\d+\.\s*/, '') })
+    } else if (lines[i] === 'DSA STUDY ORDER' && /^-+$/.test(lines[i + 1])) {
+      starts.push({ index: i, title: lines[i] })
+    }
+  }
+
+  return starts.map((section, index) => {
+    const end = starts[index + 1]?.index ?? lines.length
+    return {
+      id: `python-cheatsheet-section-${index + 1}`,
+      title: section.title,
+      content: lines.slice(section.index + 2, end).join('\n').trimEnd(),
+    }
+  })
+}
+
 export default function TopicView({
   track,
   module,
@@ -30,6 +52,9 @@ export default function TopicView({
   next,
   onNavigate,
 }) {
+  const cheatsheetSections =
+    topic.layout === 'cheatsheet' ? getCheatsheetSections(topic.blocks?.[0]?.code || '') : []
+
   return (
     <article className="w-full px-4 py-6 sm:px-6 md:px-8 md:py-9 xl:px-10">
       {/* Breadcrumb */}
@@ -63,24 +88,65 @@ export default function TopicView({
         )}
       </div>
 
-      {/* Concept-first card stack */}
-      <div className="mt-6 space-y-4">
-        {topic.concept && (
-          <Card label="Concept">
-            <p className="text-[13.5px] leading-[1.75] text-ink">{topic.concept}</p>
-          </Card>
-        )}
+      {topic.layout === 'cheatsheet' ? (
+        <>
+          <section className="mt-6 rounded-xl border border-line bg-surface p-4 md:p-5">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 className="text-[13px] font-semibold text-ink">Quick navigation</h2>
+                <p className="mt-0.5 text-[11.5px] text-dim">Jump to a section or copy its reference card.</p>
+              </div>
+              <span className="rounded-full border border-line bg-page px-2.5 py-1 font-mono text-[10px] text-dim">
+                {cheatsheetSections.length} sections
+              </span>
+            </div>
+            <nav aria-label="Cheatsheet sections" className="mt-3 flex flex-wrap gap-2">
+              {cheatsheetSections.map((section, index) => (
+                <a
+                  key={section.id}
+                  href={`#${section.id}`}
+                  className="rounded-full border border-line bg-page px-2.5 py-1 text-[11px] text-soft transition-colors hover:border-linestrong hover:text-ink"
+                >
+                  {String(index + 1).padStart(2, '0')} · {section.title}
+                </a>
+              ))}
+            </nav>
+          </section>
 
-        {(topic.blocks || []).map((block, i) => (
-          <CodeBlock
-            key={i}
-            label={block.label}
-            code={block.code}
-            lang={track.id === 'git' ? 'bash' : 'sql'}
-            hidden={hideAnswers}
-          />
-        ))}
+          <div className="mt-4 grid gap-4 lg:grid-cols-2">
+            {cheatsheetSections.map((section, index) => (
+              <div key={section.id} id={section.id} className="min-w-0 scroll-mt-20">
+                <CodeBlock
+                  label={`${String(index + 1).padStart(2, '0')} · ${section.title}`}
+                  code={section.content}
+                  lang="text"
+                  hidden={hideAnswers}
+                />
+              </div>
+            ))}
+          </div>
+        </>
+      ) : (
+        <div className="mt-6 space-y-4">
+          {topic.concept && (
+            <Card label="Concept">
+              <p className="text-[13.5px] leading-[1.75] text-ink">{topic.concept}</p>
+            </Card>
+          )}
 
+          {(topic.blocks || []).map((block, i) => (
+            <CodeBlock
+              key={i}
+              label={block.label}
+              code={block.code}
+              lang={block.lang || (track.id === 'git' ? 'bash' : track.id === 'python' ? 'python' : 'sql')}
+              hidden={hideAnswers}
+            />
+          ))}
+        </div>
+      )}
+
+      <div className={topic.layout === 'cheatsheet' ? 'mt-4 space-y-4' : ''}>
         {topic.watchOut && (
           <Card label="Watch out · common slip" accent>
             <p className="text-[13px] leading-[1.7] text-ink">{topic.watchOut}</p>

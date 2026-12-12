@@ -46,7 +46,7 @@ function RailContent({ tracks, trackId, onSetTrack, activeId, onSelectTopic, sta
   return (
     <div className="flex min-h-0 flex-1 flex-col">
       {/* Track switcher */}
-      <div className="mx-3 mt-3 grid grid-cols-2 gap-1 rounded-lg border border-line bg-page p-1">
+      <div className="mx-3 mt-3 grid grid-cols-3 gap-1 rounded-lg border border-line bg-page p-1">
         {tracks.map((t) => (
           <button
             key={t.id}
