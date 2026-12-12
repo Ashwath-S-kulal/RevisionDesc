@@ -6,6 +6,7 @@ import Sidebar, { CollapsedRail } from './components/Sidebar'
 import TopicView from './components/TopicView'
 import HomeView from './components/HomeView'
 import ImportModal from './components/ImportModal'
+import cnPdfUrl from '../pdfs/cn.pdf'
 
 export default function App() {
   // Persisted state -----------------------------------------------------------
@@ -22,6 +23,7 @@ export default function App() {
   const [query, setQuery] = useState('')
   const [drawer, setDrawer] = useState(false)
   const [importOpen, setImportOpen] = useState(false)
+  const [cnOpen, setCnOpen] = useState(false)
   const [hiddenAll, setHiddenAll] = useState({}) // per-topic "Hide answers" toggles
   const searchRef = useRef(null)
   const resizeStart = useRef(null)
@@ -134,7 +136,8 @@ export default function App() {
       } else if ((e.key === 'f' || e.key === 'F') && !typing && !e.metaKey && !e.ctrlKey && !e.altKey) {
         setFocus((v) => !v)
       } else if (e.key === 'Escape') {
-        if (importOpen) setImportOpen(false)
+        if (cnOpen) setCnOpen(false)
+        else if (importOpen) setImportOpen(false)
         else if (drawer) setDrawer(false)
         else if (query) setQuery('')
         else if (focus) setFocus(false)
@@ -142,7 +145,7 @@ export default function App() {
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [importOpen, drawer, query, focus, setFocus])
+  }, [cnOpen, importOpen, drawer, query, focus, setFocus])
 
   const currentTrack = lessons.tracks.find((t) => t.id === trackId) || lessons.tracks[0]
 
@@ -156,7 +159,9 @@ export default function App() {
         query={query}
         onQueryChange={setQuery}
         searchRef={searchRef}
-        onOpenDrawer={() => setDrawer(true)}
+        onOpenDrawer={() => {
+          if (active) setDrawer(true)
+        }}
         onOpenImport={() => setImportOpen(true)}
         hasCustom={!!customLessons}
         counts={counts}
@@ -166,7 +171,7 @@ export default function App() {
       />
 
       <div className="flex min-h-0 flex-1">
-        {focus ? null : collapsed ? (
+        {focus || !active ? null : collapsed ? (
           <CollapsedRail
             tracks={lessons.tracks}
             trackId={currentTrack.id}
@@ -191,7 +196,7 @@ export default function App() {
           />
         )}
 
-        {!focus && !collapsed && (
+        {!focus && active && !collapsed && (
           <div
             role="separator"
             aria-label="Resize topic sidebar"
@@ -255,6 +260,7 @@ export default function App() {
               activeId={activeId}
               onSelectTopic={selectTopic}
               onStartTrack={startTrack}
+              onOpenCn={() => setCnOpen(true)}
             />
           )}
         </main>
@@ -268,6 +274,38 @@ export default function App() {
           onDownload={downloadJson}
           hasCustom={!!customLessons}
         />
+      )}
+
+      {cnOpen && (
+        <div className="fixed inset-0 z-50 flex flex-col bg-page">
+          <header className="flex h-14 shrink-0 items-center justify-between border-b border-line bg-surface px-4">
+            <h1 className="text-[13px] font-semibold text-ink">CN Notes</h1>
+            <div className="flex items-center gap-2">
+              <a
+                href={cnPdfUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="iconbtn"
+              >
+                Open in browser
+              </a>
+              <button
+                type="button"
+                className="iconbtn"
+                onClick={() => setCnOpen(false)}
+                aria-label="Close CN notes"
+              >
+                Close
+              </button>
+            </div>
+          </header>
+          <embed
+            src={cnPdfUrl}
+            title="CN Notes"
+            type="application/pdf"
+            className="h-full w-full flex-1 border-0 bg-white"
+          />
+        </div>
       )}
     </div>
   )

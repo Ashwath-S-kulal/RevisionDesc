@@ -38,30 +38,13 @@ function TopicRow({ track, module, topic, activeId, onSelect }) {
   )
 }
 
-// Shared rail body: track switcher + module/topic tree + status legend.
-function RailContent({ tracks, trackId, onSetTrack, activeId, onSelectTopic, statuses }) {
+// Shared rail body: module/topic tree + status legend.
+function RailContent({ tracks, trackId, activeId, onSelectTopic, statuses }) {
   const track = tracks.find((t) => t.id === trackId) || tracks[0]
   const counts = trackCounts(track, statuses)
 
   return (
     <div className="flex min-h-0 flex-1 flex-col">
-      {/* Track switcher */}
-      <div className="mx-3 mt-3 grid grid-cols-3 gap-1 rounded-lg border border-line bg-page p-1">
-        {tracks.map((t) => (
-          <button
-            key={t.id}
-            type="button"
-            onClick={() => onSetTrack(t.id)}
-            className={`flex h-8 items-center justify-center gap-1.5 rounded-md text-[12px] font-semibold transition-colors ${
-              t.id === track.id ? 'border border-line bg-surface text-ink' : 'text-dim hover:text-soft'
-            }`}
-          >
-            <TrackIcon icon={t.icon} size={13} />
-            {t.label}
-          </button>
-        ))}
-      </div>
-
       <p className="mx-4 mt-2.5 flex items-center gap-2 font-mono text-[10.5px] text-dim">
         <span>{counts.confident}/{counts.total} confident</span>
         {counts.reviewing > 0 && (
@@ -117,7 +100,7 @@ function RailContent({ tracks, trackId, onSetTrack, activeId, onSelectTopic, sta
 }
 
 // Collapsed desktop rail: icons only.
-function CollapsedRail({ tracks, trackId, onSetTrack, onExpand }) {
+function CollapsedRail({ tracks, trackId, onExpand }) {
   return (
     <div className="flex w-[3.25rem] shrink-0 flex-col items-center border-r border-line bg-surface py-3">
       <button
@@ -128,21 +111,6 @@ function CollapsedRail({ tracks, trackId, onSetTrack, onExpand }) {
       >
         <TrackIcon icon={tracks.find((t) => t.id === trackId)?.icon || 'sql'} size={15} />
       </button>
-      <div className="mt-2 space-y-1 border-t border-line pt-2">
-        {tracks.map((t) => (
-          <button
-            key={t.id}
-            type="button"
-            onClick={() => onSetTrack(t.id)}
-            title={`${t.label} — click to switch & expand`}
-            className={`flex h-9 w-9 items-center justify-center rounded-md transition-colors ${
-              t.id === trackId ? 'bg-raised text-ink' : 'text-dim hover:bg-page hover:text-soft'
-            }`}
-          >
-            <TrackIcon icon={t.icon} size={15} />
-          </button>
-        ))}
-      </div>
     </div>
   )
 }

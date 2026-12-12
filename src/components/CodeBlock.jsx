@@ -16,29 +16,22 @@ const GIT_KW = new Set(
   'git init status add restore commit log remote push clone branch checkout fetch pull stash revert diff merge rebase touch rm origin main'.split(' '),
 )
 
-const PYTHON_KW = new Set(
-  'and as assert async await break class continue def del elif else except finally for from global if import in is lambda nonlocal not or pass raise return try while with yield False None True'.split(
-    ' ',
-  ),
-)
-
 function keywords(lang) {
   if (lang === 'bash') return GIT_KW
-  if (lang === 'python') return PYTHON_KW
   return SQL_KW
 }
 
 function Line({ text, lang }) {
   if (lang === 'text') return <div className="whitespace-pre-wrap break-words">{text}</div>
 
-  const marker = lang === 'bash' || lang === 'python' ? '#' : '--'
+  const marker = lang === 'bash' ? '#' : '--'
   const ci = text.indexOf(marker)
   const codePart = ci >= 0 ? text.slice(0, ci) : text
   const comment = ci >= 0 ? text.slice(ci) : null
 
   const parts = codePart.split(/([A-Za-z_][A-Za-z0-9_]*)/)
   const spans = parts.map((part, i) =>
-    keywords(lang).has(lang === 'python' ? part : part.toUpperCase()) ||
+    keywords(lang).has(part.toUpperCase()) ||
     (lang === 'bash' && GIT_KW.has(part)) ? (
       <span key={i} className="font-medium text-brand">
         {part}

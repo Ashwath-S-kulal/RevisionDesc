@@ -32,7 +32,7 @@ function getCheatsheetSections(text) {
   return starts.map((section, index) => {
     const end = starts[index + 1]?.index ?? lines.length
     return {
-      id: `python-cheatsheet-section-${index + 1}`,
+      id: `cheatsheet-section-${index + 1}`,
       title: section.title,
       content: lines.slice(section.index + 2, end).join('\n').trimEnd(),
     }
@@ -139,7 +139,7 @@ export default function TopicView({
               key={i}
               label={block.label}
               code={block.code}
-              lang={block.lang || (track.id === 'git' ? 'bash' : track.id === 'python' ? 'python' : 'sql')}
+              lang={block.lang || (track.id === 'git' ? 'bash' : 'sql')}
               hidden={hideAnswers}
             />
           ))}

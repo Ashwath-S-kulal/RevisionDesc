@@ -5,7 +5,6 @@ import {
   IconSearch,
   IconSun,
   IconTarget,
-  IconUpload,
   IconX,
   TrackIcon,
 } from './icons'
@@ -72,9 +71,7 @@ export default function TopBar({
           aria-label="Go to home"
         >
           <span className="text-[13px] font-semibold tracking-tight text-ink">Revision Desk</span>
-          <span className="hidden text-[10px] uppercase tracking-[0.14em] text-dim lg:inline">
-            SQL × Git
-          </span>
+        
         </button>
       </div>
 
@@ -156,10 +153,6 @@ export default function TopBar({
                 Custom notes
               </button>
             )}
-            <button type="button" onClick={onOpenImport} className="iconbtn" title="Import / paste lessons JSON">
-              <IconUpload size={14} />
-              <span className="hidden sm:inline">Import</span>
-            </button>
             <button
               type="button"
               onClick={onToggleFocus}

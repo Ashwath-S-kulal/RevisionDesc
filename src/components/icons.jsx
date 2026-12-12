@@ -159,4 +159,4 @@ export const IconArrowRight = (p) => (
 )
 
 export const TrackIcon = ({ icon, ...p }) =>
-  icon === 'git' ? <IconBranch {...p} /> : icon === 'python' ? <IconCode {...p} /> : <IconDatabase {...p} />
+  icon === 'git' ? <IconBranch {...p} /> : <IconDatabase {...p} />
