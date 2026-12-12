@@ -88,7 +88,8 @@ BIT(2)        x-bit value, x from 1 to 64
 FLOAT         decimal, up to ~23 digits
 DOUBLE        decimal, 24 to 53 digits
 BOOLEAN       0 or 1
-DATE          'YYYY-MM-DD'   TIME 'HH:MM:SS'
+DATE          'YYYY-MM-DD'   
+TIME          'HH:MM:SS'
 YEAR          1901–2155
 BLOB          binary data (images, files)`,
             },
@@ -123,11 +124,11 @@ FOREIGN KEY (dept_id) REFERENCES dept(id)`,
           blocks: [
             {
               label: 'Map',
-              code: `DDL  structure   CREATE, ALTER, DROP, TRUNCATE
-DQL  read        SELECT
-DML  data        INSERT, UPDATE, DELETE
-DCL  access      GRANT, REVOKE
-TCL  transact    COMMIT, ROLLBACK, SAVEPOINT`,
+              code: `DDL (Data Definition Language) Structure: CREATE, ALTER, DROP, TRUNCATE
+DQL (Data Query Language) Read: SELECT
+DML (Data Manipulation Language) Data: INSERT, UPDATE, DELETE
+DCL (Data Control Language) Access: GRANT, REVOKE
+TCL (Transaction Control Language) Transaction: COMMIT, ROLLBACK, SAVEPOINT`,
             },
           ],
           takeaways: [
