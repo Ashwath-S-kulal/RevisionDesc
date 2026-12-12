@@ -60,8 +60,8 @@ function RailContent({ tracks, trackId, activeId, onSelectTopic, statuses }) {
         {track.modules.map((module) => {
           const c = moduleCounts(module, statuses)
           return (
-            <div key={module.id} className="mt-4 first:mt-2">
-              <div className="flex items-baseline justify-between px-2">
+            <div key={module.id} className="mt-4 first:mt-2 border-b border-line pb-3">
+              <div className="flex items-baseline justify-between  px-2 pb-2">
                 <span className="overline-label">{module.title}</span>
                 <span className="font-mono text-[10px] text-dim">
                   {c.confident}/{c.total}
