@@ -1,6 +1,6 @@
-# Revision Desk — SQL & Git
+# Revision Desk — SQL, Git & MongoDB
 
-A clean, distraction-free revision and quick-reading app for SQL and Git.
+A clean, distraction-free revision and quick-reading app for SQL, Git, and MongoDB.
 Built with **Vite + React + Tailwind CSS**. No backend, no dependencies beyond the
 framework — everything runs in the browser and your progress lives in `localStorage`.
 
@@ -82,14 +82,14 @@ npm run preview  # serve the built site locally
 
 Only `tracks[].modules[].topics[]` with `id`, `title` and `blocks[].code` are
 required; everything else is optional. A bare array of tracks is accepted too.
-Code blocks in a `git` track are highlighted as shell (`#` comments), others as
-SQL (`--` comments).
+Code blocks in a `git` track are highlighted as shell (`#` comments), blocks in
+a `mongodb` track as mongosh (`//` comments), and other blocks as SQL (`--` comments).
 
 ## Project structure
 
 ```
 src/
-  data/lessons.js          # all SQL & Git topics (edit me, or Import JSON)
+  data/lessons.js          # all SQL, Git & MongoDB topics (edit me, or Import JSON)
   hooks/usePersistentState.js
   lib/validate.js          # import validation + normalization
   components/
@@ -98,6 +98,7 @@ src/
   App.jsx  main.jsx  index.css   # theme tokens live in index.css
 ```
 
-Topic content in the built-in deck is compiled from the user's own SQL and Git
-notes, rephrased into short sentences, with syntax corrected where the notes
-had typos (`IF NOT EXISTS`, `FOREIGN KEY`, stash semantics).
+Topic content in the built-in SQL and Git deck is compiled from the user's own
+notes, rephrased into short sentences, with syntax corrected where the notes had
+typos (`IF NOT EXISTS`, `FOREIGN KEY`, stash semantics). The MongoDB deck covers
+common mongosh operations and command-line data tools.

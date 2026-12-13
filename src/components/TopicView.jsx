@@ -140,7 +140,7 @@ export default function TopicView({
               key={i}
               label={block.label}
               code={block.code}
-              lang={block.lang || (track.id === 'git' ? 'bash' : 'sql')}
+              lang={block.lang || (track.id === 'git' ? 'bash' : track.id === 'mongodb' ? 'mongodb' : 'sql')}
               hidden={hideAnswers}
             />
           ))}

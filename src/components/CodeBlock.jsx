@@ -16,20 +16,34 @@ const GIT_KW = new Set(
   'git init status add restore commit log remote push clone branch checkout fetch pull stash revert diff merge rebase touch rm origin main'.split(' '),
 )
 
+const MONGO_KW = new Set(
+  ('show dbs use show collections createCollection drop dropDatabase insertOne insertMany find findOne ' +
+    'updateOne updateMany replaceOne deleteOne deleteMany countDocuments distinct sort limit skip aggregate ' +
+    'createIndex getIndexes dropIndex dropIndexes explain startSession getMongo getDatabase withTransaction ' +
+    'endSession $set $inc $unset $push $addToSet $pull $gt $gte $lt $lte $ne $in $exists $or $and $match ' +
+    '$group $sum $avg $sort $project $unwind $lookup $jsonSchema bsonType required properties validator collMod')
+    .split(' ')
+    .map((w) => w.toUpperCase()),
+)
+
 function keywords(lang) {
   if (lang === 'bash') return GIT_KW
+  if (lang === 'mongodb') return MONGO_KW
   return SQL_KW
 }
 
 function Line({ text, lang }) {
   if (lang === 'text') return <div className="whitespace-pre-wrap break-words">{text}</div>
 
-  const marker = lang === 'bash' ? '#' : '--'
-  const ci = text.indexOf(marker)
+  const marker = lang === 'bash' ? '#' : lang === 'mongodb' ? '//' : '--'
+  const mongoComment = lang === 'mongodb' ? text.match(/(^|\s)\/\//) : null
+  const ci = mongoComment
+    ? mongoComment.index + mongoComment[1].length
+    : text.indexOf(marker)
   const codePart = ci >= 0 ? text.slice(0, ci) : text
   const comment = ci >= 0 ? text.slice(ci) : null
 
-  const parts = codePart.split(/([A-Za-z_][A-Za-z0-9_]*)/)
+  const parts = codePart.split(/(\$?[A-Za-z_][A-Za-z0-9_]*)/)
   const spans = parts.map((part, i) =>
     keywords(lang).has(part.toUpperCase()) ||
     (lang === 'bash' && GIT_KW.has(part)) ? (

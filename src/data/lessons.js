@@ -635,9 +635,416 @@ git stash pop     # bring the latest stash back`,
   ],
 }
 
+const mongoTrack = {
+  id: 'mongodb',
+  label: 'MongoDB',
+  icon: 'mongodb',
+  modules: [
+    {
+      id: 'mongo-shell',
+      title: 'Shell & databases',
+      topics: [
+        {
+          id: 'mongo-shell-databases',
+          title: 'mongosh, databases & collections',
+          summary: 'Connect, switch databases, and inspect or remove collections.',
+          concept:
+            'mongosh is MongoDB’s interactive shell. use selects a database (and creates it when data is first written), while show commands inspect databases and collections. Collection operations are performed through the current db object.',
+          blocks: [
+            {
+              label: 'Connect & inspect',
+              code: `mongosh "mongodb://localhost:27017" // connect to the local MongoDB server
+show dbs // display all databases
+use school // switch to the school database
+db // display the current database
+show collections // display collections in the current database`,
+            },
+            {
+              label: 'Create & remove collections',
+              code: `db.createCollection("students") // create a students collection
+db.students.drop() // remove the students collection
+db.dropDatabase() // remove the current database`,
+            },
+          ],
+          watchOut:
+            'use school selects a database but does not necessarily create it yet. A database appears after it contains data or a collection.',
+          takeaways: [
+            'show dbs and show collections inspect the current server and database.',
+            'The db variable refers to the currently selected database.',
+            'dropDatabase() and drop() permanently remove data.',
+          ],
+        },
+      ],
+    },
+    {
+      id: 'mongo-documents',
+      title: 'Documents & CRUD',
+      topics: [
+        {
+          id: 'mongo-insert',
+          title: 'Insert documents',
+          summary: 'Add one document or a batch to a collection.',
+          concept:
+            'MongoDB stores BSON documents inside collections. insertOne adds a document and insertMany adds an array of documents. MongoDB generates an _id when one is not supplied.',
+          blocks: [
+            {
+              label: 'Insert one',
+              code: `db.students.insertOne({ // add one student document
+  name: "Asha",
+  age: 20,
+  city: "Pune",
+  marks: 92
+})`,
+            },
+            {
+              label: 'Insert many',
+              code: `db.students.insertMany([ // add several student documents
+  { name: "Ravi", age: 21, city: "Delhi", marks: 81 },
+  { name: "Meera", age: 19, city: "Pune", marks: 95 }
+])`,
+            },
+          ],
+          watchOut:
+            'Every document in a collection should have a unique _id. MongoDB creates one automatically if you omit it.',
+          takeaways: [
+            'Documents are JSON-like objects with field-value pairs.',
+            'insertMany takes an array of documents.',
+            '_id uniquely identifies each document.',
+          ],
+        },
+        {
+          id: 'mongo-find',
+          title: 'Find, filter & project',
+          summary: 'Query documents with conditions, operators, and selected fields.',
+          concept:
+            'find returns all matching documents and findOne returns a single match. Query filters use field-value pairs and comparison or logical operators. The optional projection selects which fields appear in the results.',
+          blocks: [
+            {
+              label: 'Find documents',
+              code: `db.students.find() // list all student documents
+db.students.findOne({ name: "Asha" }) // find one student by name
+db.students.find({ city: "Pune" }) // find students in Pune`,
+            },
+            {
+              label: 'Comparison & logical operators',
+              code: `db.students.find({ marks: { $gte: 80 } }) // find marks of 80 or higher
+db.students.find({ age: { $gt: 18, $lte: 21 } }) // find ages greater than 18 and up to 21
+db.students.find({ city: { $in: ["Pune", "Delhi"] } }) // match either city
+db.students.find({ // find students matching either condition
+  $or: [{ marks: { $gte: 90 } }, { city: "Delhi" }]
+})`,
+            },
+            {
+              label: 'Nested fields, arrays & projection',
+              code: `db.students.find({ "address.city": "Pune" }) // match a nested field
+db.students.find({ skills: "JavaScript" }) // find documents whose skills array contains JavaScript
+db.students.find({ marks: { $exists: true } }) // find documents that have a marks field
+db.students.find({ city: "Pune" }, { name: 1, marks: 1, _id: 0 }) // return only name and marks`,
+            },
+          ],
+          watchOut:
+            'In a projection, include fields with 1 or exclude with 0; do not mix the two except for _id. Use dot notation in quotes for nested fields.',
+          takeaways: [
+            '$gt, $gte, $lt, $lte, $ne, and $in are common comparison operators.',
+            '$and, $or, and $not combine conditions.',
+            'Projection controls returned fields; it does not change stored documents.',
+          ],
+        },
+        {
+          id: 'mongo-update-delete',
+          title: 'Update, replace & delete',
+          summary: 'Change selected fields, replace a document, or remove matches.',
+          concept:
+            'updateOne changes the first matching document and updateMany changes all matches. Update operators such as $set and $inc target fields without replacing the whole document. deleteOne and deleteMany remove matching documents.',
+          blocks: [
+            {
+              label: 'Update fields',
+              code: `db.students.updateOne( // update one matching student
+  { name: "Asha" },
+  { $set: { city: "Mumbai" }, $inc: { marks: 2 } }
+)
+
+db.students.updateMany( // update every student in Pune
+  { city: "Pune" },
+  { $set: { active: true } }
+)`,
+            },
+            {
+              label: 'Common update operators',
+              code: `db.students.updateOne({ name: "Asha" }, { $unset: { temporary: "" } }) // remove a field
+db.students.updateOne({ name: "Asha" }, { $push: { skills: "SQL" } }) // append a value to an array
+db.students.updateOne({ name: "Asha" }, { $addToSet: { skills: "SQL" } }) // add only if not present
+db.students.updateOne({ name: "Asha" }, { $pull: { skills: "Old skill" } }) // remove a matching array value`,
+            },
+            {
+              label: 'Replace, upsert & delete',
+              code: `db.students.replaceOne( // replace one matching document
+  { name: "Ravi" },
+  { name: "Ravi", age: 22, city: "Delhi" }
+)
+
+db.students.updateOne( // insert a document if no match exists
+  { name: "New student" },
+  { $set: { age: 18 } },
+  { upsert: true }
+)
+
+db.students.deleteOne({ name: "Ravi" }) // delete one matching student
+db.students.deleteMany({ active: false }) // delete all inactive students`,
+            },
+          ],
+          watchOut:
+            'An update without an update operator can replace the full document. Always check the filter before updateMany or deleteMany; an empty filter matches every document.',
+          takeaways: [
+            '$set changes fields, $inc adjusts numbers, and $unset removes fields.',
+            '$addToSet avoids duplicate array values; $push allows them.',
+            'replaceOne replaces the document contents (except its _id).',
+          ],
+        },
+      ],
+    },
+    {
+      id: 'mongo-results',
+      title: 'Sort & shape results',
+      topics: [
+        {
+          id: 'mongo-sort-limit',
+          title: 'Sort, limit & count',
+          summary: 'Order query results and return only the number of records you need.',
+          concept:
+            'Cursor methods shape find results. sort uses 1 for ascending and -1 for descending order. limit caps the number of returned documents, skip moves past the first results, and countDocuments counts matches.',
+          blocks: [
+            {
+              label: 'Sort & limit',
+              code: `db.students.find().sort({ marks: -1 }) // sort by marks, highest first
+db.students.find().sort({ city: 1, marks: -1 }).limit(5) // show five sorted results
+db.students.find().skip(10).limit(10) // skip ten and return the next ten`,
+            },
+            {
+              label: 'Count & distinct',
+              code: `db.students.countDocuments({ city: "Pune" }) // count students in Pune
+db.students.countDocuments({}) // count all students
+db.students.distinct("city") // list unique city values`,
+            },
+          ],
+          watchOut:
+            'For stable pagination, sort by a field that uniquely orders results, such as _id, before using skip and limit.',
+          takeaways: [
+            'sort({ field: 1 }) is ascending; -1 is descending.',
+            'limit sets a maximum result count; skip omits initial results.',
+            'countDocuments(filter) counts documents matching the filter.',
+          ],
+        },
+      ],
+    },
+    {
+      id: 'mongo-aggregation',
+      title: 'Aggregation',
+      topics: [
+        {
+          id: 'mongo-aggregation-pipeline',
+          title: 'Aggregation pipeline',
+          summary: 'Filter, group, reshape, and join data in ordered stages.',
+          concept:
+            'An aggregation pipeline passes documents through ordered stages. $match filters, $group summarizes, $project reshapes, and $sort orders results. Each stage receives the output of the stage before it.',
+          blocks: [
+            {
+              label: 'Filter, group & sort',
+              code: `db.students.aggregate([ // group active students by city
+  { $match: { active: true } }, // keep active students
+  {
+    $group: {
+      _id: "$city",
+      studentCount: { $sum: 1 },
+      averageMarks: { $avg: "$marks" }
+    }
+  }, // calculate totals and average marks per city
+  { $sort: { averageMarks: -1 } } // sort highest average first
+])`,
+            },
+            {
+              label: 'Project & unwind arrays',
+              code: `db.students.aggregate([ // return selected fields
+  { $project: { name: 1, percentage: "$marks", _id: 0 } } // choose output fields
+])
+
+db.students.aggregate([ // count each skill across student documents
+  { $unwind: "$skills" }, // create one pipeline item per skill
+  { $group: { _id: "$skills", studentCount: { $sum: 1 } } } // count each skill
+])`,
+            },
+            {
+              label: 'Join collections with $lookup',
+              code: `db.students.aggregate([ // combine students with their course documents
+  {
+    $lookup: {
+      from: "courses",
+      localField: "courseId",
+      foreignField: "_id",
+      as: "course" // store matching courses in this field
+    } // match courseId with the course document's _id
+  }
+])`,
+            },
+          ],
+          watchOut:
+            'In $group, _id is the grouping key. Aggregation stages run in order, so filter early with $match when possible.',
+          takeaways: [
+            '$match filters and $group aggregates.',
+            '$project reshapes output; $unwind creates one result per array item.',
+            '$lookup combines documents from another collection.',
+          ],
+        },
+      ],
+    },
+    {
+      id: 'mongo-indexes',
+      title: 'Indexes & performance',
+      topics: [
+        {
+          id: 'mongo-indexes',
+          title: 'Create, inspect & remove indexes',
+          summary: 'Speed up common queries and enforce uniqueness.',
+          concept:
+            'Indexes help MongoDB find documents without scanning every document in a collection. They improve reads but take storage and add work to writes. Use explain to inspect how a query runs.',
+          blocks: [
+            {
+              label: 'Create indexes',
+              code: `db.students.createIndex({ email: 1 }, { unique: true }) // index email and require unique values
+db.students.createIndex({ city: 1, marks: -1 }) // index city and marks for common queries`,
+            },
+            {
+              label: 'Inspect & remove indexes',
+              code: `db.students.getIndexes() // list indexes on students
+db.students.dropIndex("city_1_marks_-1") // remove the named index
+db.students.dropIndexes() // remove all non-_id indexes`,
+            },
+            {
+              label: 'Explain a query',
+              code: `db.students.find({ email: "asha@example.com" }) // inspect the query plan and execution stats
+  .explain("executionStats")`,
+            },
+          ],
+          watchOut:
+            'A unique index cannot be created if existing documents already contain duplicate values for that field.',
+          takeaways: [
+            '1 creates an ascending index; -1 creates a descending index.',
+            'Unique indexes reject duplicate indexed values.',
+            'Indexes trade additional storage and write cost for faster reads.',
+          ],
+        },
+      ],
+    },
+    {
+      id: 'mongo-schema',
+      title: 'Data modeling & validation',
+      topics: [
+        {
+          id: 'mongo-validation',
+          title: 'Schema validation',
+          summary: 'Require fields and types while keeping documents flexible.',
+          concept:
+            'MongoDB collections are flexible by default, but collection validation can enforce required fields and BSON types. This keeps malformed documents from entering the collection without requiring a rigid relational schema.',
+          blocks: [
+            {
+              label: 'Create a validated collection',
+              code: `db.createCollection("products", { // create a collection with validation rules
+  validator: {
+    $jsonSchema: {
+      bsonType: "object",
+      required: ["name", "price"],
+      properties: {
+        name: { bsonType: "string" },
+        price: { bsonType: "number", minimum: 0 },
+        inStock: { bsonType: "bool" }
+      }
+    }
+  }
+})`,
+            },
+            {
+              label: 'Update an existing validator',
+              code: `db.runCommand({ // add validation rules to an existing collection
+  collMod: "products",
+  validator: {
+    $jsonSchema: {
+      bsonType: "object",
+      required: ["name", "price"],
+      properties: {
+        name: { bsonType: "string" },
+        price: { bsonType: "number" }
+      }
+    }
+  }
+})`,
+            },
+          ],
+          takeaways: [
+            'Use bsonType to validate MongoDB-specific BSON types.',
+            'required lists fields that every document must contain.',
+            'Validation complements good document modeling.',
+          ],
+        },
+      ],
+    },
+    {
+      id: 'mongo-transactions',
+      title: 'Transactions & tools',
+      topics: [
+        {
+          id: 'mongo-transactions',
+          title: 'Transactions, import & backup',
+          summary: 'Group writes atomically and move data with MongoDB tools.',
+          concept:
+            'Transactions group multiple operations so they commit or abort together. Multi-document transactions require a replica set or sharded cluster. mongoimport, mongoexport, mongodump, and mongorestore are command-line tools run outside mongosh.',
+          blocks: [
+            {
+              label: 'Transaction in mongosh',
+              code: `const session = db.getMongo().startSession() // start a database session
+const sessionDb = session.getDatabase("school") // select the database for this transaction
+
+session.withTransaction(() => { // commit these operations together or abort them
+  sessionDb.accounts.updateOne( // subtract from Asha's balance
+    { name: "Asha" },
+    { $inc: { balance: -100 } }
+  )
+  sessionDb.accounts.updateOne( // add to Ravi's balance
+    { name: "Ravi" },
+    { $inc: { balance: 100 } }
+  )
+})
+
+session.endSession() // close the session`,
+            },
+            {
+              label: 'Import & export JSON',
+              lang: 'text',
+              code: `mongoimport --db school --collection students --file students.json --jsonArray # import a JSON array
+mongoexport --db school --collection students --out students.json --jsonArray # export as a JSON array`,
+            },
+            {
+              label: 'Backup & restore',
+              lang: 'text',
+              code: `mongodump --db school --out ./backup # back up the school database
+mongorestore --db school ./backup/school # restore the school database backup`,
+            },
+          ],
+          watchOut:
+            'Transactions need a replica set or sharded deployment; they are not supported on a standalone server. Import and backup commands run in your terminal, not at the mongosh prompt.',
+          takeaways: [
+            'A transaction commits all its operations or aborts them together.',
+            'Always end a manually started session after use.',
+            'mongoimport/export and mongodump/restore are external CLI tools.',
+          ],
+        },
+      ],
+    },
+  ],
+}
+
 export const defaultLessons = {
   version: 1,
-  tracks: [sqlTrack, gitTrack],
+  tracks: [sqlTrack, gitTrack, mongoTrack],
 }
 
 // Flat helpers used across the UI -------------------------------------------
