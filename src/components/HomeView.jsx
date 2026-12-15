@@ -23,7 +23,7 @@ export default function HomeView({
       <div className="rounded-2xl border border-line bg-surface p-5 shadow-sm sm:p-7 lg:p-8">
         <p className="overline-label">Revision desk</p>
         <h1 className="mt-3 text-[28px] font-semibold leading-[1.15] tracking-tight text-ink md:text-[34px]">
-          SQL and Git, in short cards.
+          SQL, Git, MongoDB and Python, in short cards.
         </h1>
         <p className="mt-3 max-w-2xl text-[14px] leading-[1.7] text-soft">
           Plain-English concepts, copy-ready commands, and a recall switch for self-testing. Built

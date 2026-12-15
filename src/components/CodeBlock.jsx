@@ -26,16 +26,25 @@ const MONGO_KW = new Set(
     .map((w) => w.toUpperCase()),
 )
 
+const PYTHON_KW = new Set(
+  ('False None True and as assert async await break class continue def del elif else except finally ' +
+    'for from global if import in is lambda nonlocal not or pass raise return try while with yield ' +
+    'self cls super staticmethod classmethod property')
+    .split(' ')
+    .map((w) => w.toUpperCase()),
+)
+
 function keywords(lang) {
   if (lang === 'bash') return GIT_KW
   if (lang === 'mongodb') return MONGO_KW
+  if (lang === 'python') return PYTHON_KW
   return SQL_KW
 }
 
 function Line({ text, lang }) {
   if (lang === 'text') return <div className="whitespace-pre-wrap break-words">{text}</div>
 
-  const marker = lang === 'bash' ? '#' : lang === 'mongodb' ? '//' : '--'
+  const marker = lang === 'bash' || lang === 'python' ? '#' : lang === 'mongodb' ? '//' : '--'
   const mongoComment = lang === 'mongodb' ? text.match(/(^|\s)\/\//) : null
   const ci = mongoComment
     ? mongoComment.index + mongoComment[1].length

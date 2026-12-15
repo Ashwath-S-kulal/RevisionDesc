@@ -446,6 +446,702 @@ SELECT * FROM toppers;`,
   ],
 }
 
+const oopsTrack = {
+  id: 'oops',
+  label: 'OOPS in Python',
+  icon: 'python',
+  source: {
+    label: 'Python Notes · Lecture 8',
+    url: 'file:///C:/Users/ashwa/Downloads/python-notes-lecture-8.pdf',
+  },
+  modules: [
+    {
+      id: 'oops-foundations',
+      title: 'OOP foundations',
+      topics: [
+        {
+          id: 'oops-in-python',
+          title: 'OOP in Python',
+          summary: 'Map code to real-world objects, data and actions.',
+          concept:
+            'Object-oriented programming (OOP) bundles related data and behavior together. It models real-world scenarios: a student has a name and marks, and can calculate an average.',
+          blocks: [
+            {
+              label: 'OOP idea',
+              code: `# Data: name and marks
+# Behavior: calculate the average
+
+class Student:
+    pass`,
+            },
+          ],
+          takeaways: [
+            'Objects combine data (attributes) with actions (methods).',
+            'A class is the blueprint used to create objects.',
+          ],
+        },
+        {
+          id: 'oops-class-object',
+          title: 'Class and object',
+          summary: 'A class is a blueprint; an object is an instance.',
+          concept:
+            'Define a class with the class keyword, then call the class to create an object (instance). In the Lecture 8 example, Student is the class and s1 is an instance of it.',
+          blocks: [
+            {
+              label: 'Create a class',
+              code: `class Student:
+    name = "karan kumar"`,
+            },
+            {
+              label: 'Create an object',
+              code: `s1 = Student()
+print(s1.name)
+
+# Output: karan kumar`,
+            },
+          ],
+          takeaways: [
+            'class Student: defines the blueprint.',
+            'Student() creates an object; s1.name reads an attribute.',
+          ],
+        },
+        {
+          id: 'oops-attributes',
+          title: 'Class and object attributes',
+          summary: 'Class attributes are shared; object attributes belong to one instance.',
+          concept:
+            'Class attributes are declared in the class body and shared by every instance. Instance attributes are assigned through self inside __init__ and belong to each particular object. An instance attribute with the same name takes priority for that object.',
+          blocks: [
+            {
+              label: 'Lecture 8 example',
+              code: `class Student:
+    college_name = "ABC College"       # class attribute
+
+    def __init__(self, name):
+        self.name = name               # instance attribute
+
+s1 = Student("karan")
+s2 = Student("arjun")
+
+print(s1.name, s2.name)
+print(Student.college_name)
+print(s1.college_name)
+
+# Output:
+# karan arjun
+# ABC College
+# ABC College`,
+            },
+          ],
+          watchOut:
+            'Accessing a class attribute through an instance is valid. To change the shared class value, update Student.college_name unless you intentionally want to create an instance override.',
+          takeaways: [
+            'Student.college_name is the class attribute access style.',
+            's1.name is an instance attribute access style.',
+            'The instance name wins when instance and class attributes have the same name.',
+          ],
+        },
+        {
+          id: 'oops-constructors',
+          title: 'Constructor: default and parameterized',
+          summary: 'Initialize an object through __init__, with or without parameters.',
+          concept:
+            '__init__ is a special constructor method that Python executes for every new object. It receives self, a reference to the current object, and can also receive parameters for initial values.',
+          blocks: [
+            {
+              label: 'Parameterized constructor',
+              code: `class Student:
+    def __init__(self, fullname):
+        self.name = fullname
+
+s1 = Student("karan")
+print(s1.name)
+
+# Output: karan`,
+            },
+            {
+              label: 'Default constructor form',
+              code: `class Student:
+    def __init__(self):
+        self.name = "Unknown"
+
+s1 = Student()
+print(s1.name)
+
+# A constructor can omit parameters
+# and assign default values directly.`,
+            },
+          ],
+          watchOut:
+            'Python passes self automatically. When calling s1 = Student("karan"), only "karan" is written as an argument; self is supplied by Python.',
+          takeaways: [
+            '__init__ runs at object creation.',
+            'self refers to the current object.',
+            'Parameterized constructors accept initial values; default constructors need no constructor arguments.',
+          ],
+        },
+      ],
+    },
+    {
+      id: 'oops-behavior',
+      title: 'Methods and decorators',
+      topics: [
+        {
+          id: 'oops-methods',
+          title: 'Methods',
+          summary: 'Methods are functions that belong to objects.',
+          concept:
+            'An instance method belongs to an object and receives self as its first parameter. It can read instance attributes and call another method on the same object.',
+          blocks: [
+            {
+              label: 'hello method',
+              code: `class Student:
+    def __init__(self, fullname):
+        self.name = fullname
+
+    def hello(self):
+        print("hello", self.name)
+
+s1 = Student("karan")
+s1.hello()
+
+# Output: hello karan`,
+            },
+            {
+              label: 'Practice: calculate an average',
+              code: `class Student:
+    def __init__(self, name, marks):
+        self.name = name
+        self.marks = marks
+
+    def get_avg(self):
+        avg = sum(self.marks) / len(self.marks)
+        print(self.name, "average:", avg)
+
+s1 = Student("Tony Stark", [99, 98, 97])
+s1.get_avg()
+
+# Output: Tony Stark average: 98.0`,
+            },
+          ],
+          takeaways: [
+            'Methods normally use self and belong to an object.',
+            'Inside a method, another method is called with self.method_name().',
+          ],
+        },
+        {
+          id: 'oops-static-method',
+          title: 'Static method and @staticmethod',
+          summary: 'Static methods work at the class level and do not use self.',
+          concept:
+            'A static method is marked with @staticmethod. It does not receive self and is useful for behavior that belongs to the class but does not depend on a particular instance.',
+          blocks: [
+            {
+              label: 'Static method',
+              code: `class Student:
+    @staticmethod
+    def college():
+        print("ABC College")
+
+Student.college()
+s1 = Student()
+s1.college()
+
+# Decorators extend a function's behaviour
+# without permanently changing the original function.`,
+            },
+          ],
+          takeaways: [
+            '@staticmethod marks a method as not needing self.',
+            'A static method can be called on the class or an instance.',
+          ],
+        },
+      ],
+    },
+    {
+      id: 'oops-pillars',
+      title: 'Important OOP concepts',
+      topics: [
+        {
+          id: 'oops-abstraction',
+          title: 'Abstraction',
+          summary: 'Hide implementation details and show essential behavior.',
+          concept:
+            'Abstraction means hiding complex internal implementation details and showing only the essential features or behavior a user or caller needs.',
+          blocks: [
+            {
+              label: 'Simple view',
+              code: `class Car:
+
+  def __init__(self):
+    self.acc = False
+    self.brk = False
+    self.clutch = False
+
+  def start(self):
+    self.clutch = True
+    self.acc = True
+    print("car started..")
+
+    
+car1 = Car()
+car1.start()  #[cite: 2]`,
+            },
+          ],
+          takeaways: [
+            'Expose only the essential features.',
+            'A public method hides the details behind it.',
+          ],
+        },
+        {
+          id: 'oops-encapsulation',
+          title: 'Encapsulation',
+          summary: 'Wrap data and functions into a single object.',
+          concept:
+            'Encapsulation keeps related attributes and methods together in one unit. The Student class can keep name and marks with get_avg(), while the Account class keeps balance and account number with debit and credit methods.',
+          blocks: [
+            {
+              label: 'Practice: Account',
+              code: `class Account:
+    def __init__(self, balance, acc_no):
+        self.balance = balance
+        self.acc_no = acc_no
+
+    def debit(self, amount):
+        self.balance -= amount
+        print("Rs.", amount, "was debited")
+        self.get_balance()
+
+    def credit(self, amount):
+        self.balance += amount
+        print("Rs.", amount, "was credited")
+        self.get_balance()
+
+    def get_balance(self):
+        print("Total balance =", self.balance)
+
+acc1 = Account(10000, 12345)
+acc1.debit(1000)
+acc1.credit(500)
+
+# Output:
+# Rs. 1000 was debited
+# Total balance = 9000
+# Rs. 500 was credited
+# Total balance = 9500`,
+            },
+          ],
+          watchOut:
+            'One method can call another method of the same object with self, such as self.get_balance().',
+          takeaways: [
+            'Encapsulation groups data and the operations that use it.',
+            'Public methods provide a clear interface to an object.',
+          ],
+        },
+        {
+          id: 'oops-inheritance',
+          title: 'Inheritance',
+          summary: 'Create child classes that reuse and extend a parent class.',
+          concept:
+            'Inheritance allows a class to reuse attributes and methods from another class. The parent (base) class provides common behavior and the child (derived) class adds or overrides behavior.',
+          blocks: [
+            {
+              label: 'Base and derived class',
+              code: `class Person:
+    def __init__(self, name):
+        self.name = name
+
+    def greet(self):
+        print("Hello,", self.name)
+
+class Student(Person):
+    def study(self):
+        print(self.name, "is studying")
+
+s = Student("Karan")
+s.greet()
+s.study()`,
+            },
+          ],
+          takeaways: [
+            'The child class inherits from the parent class.',
+            'Inherited code can be reused and extended.',
+          ],
+        },
+        {
+          id: 'oops-single-inheritance',
+          title: 'Single inheritance',
+          summary: 'A child class inherits from exactly one parent.',
+          concept:
+            'Single inheritance is the simplest inheritance form: one derived class has one direct base class.',
+          blocks: [
+            {
+              label: 'Single inheritance',
+              code: `class Animal:
+    def eat(self):
+        print("Eating")
+
+class Dog(Animal):
+    def bark(self):
+        print("Woof")
+
+Dog().eat()
+Dog().bark()`,
+            },
+          ],
+          takeaways: [
+            'Use a single parent when one base abstraction is sufficient.',
+          ],
+        },
+        {
+          id: 'oops-multiple-inheritance',
+          title: 'Multiple inheritance',
+          summary: 'A child class inherits from more than one direct parent.',
+          concept:
+            'Python supports multiple inheritance. The child combines behavior from several base classes, and Python uses the method resolution order (MRO) to decide which implementation to use.',
+          blocks: [
+            {
+              label: 'Multiple inheritance',
+              code: `class Teacher:
+    def teach(self):
+        print("Teaching")
+
+class Mentor:
+    def guide(self):
+        print("Guiding")
+
+class TeamLead(Teacher, Mentor):
+    pass
+
+lead = TeamLead()
+lead.teach()
+lead.guide()
+
+print(TeamLead.mro())`,
+            },
+          ],
+          watchOut:
+            'If multiple parents define the same method, the left-to-right MRO is important. Inspect TeamLead.mro() when inheritance behavior is unclear.',
+          takeaways: [
+            'More than one base class: class Child(First, Second):',
+            'MRO determines which inherited implementation is selected.',
+          ],
+        },
+        {
+          id: 'oops-multilevel-inheritance',
+          title: 'Multilevel inheritance',
+          summary: 'Classes inherit through a chain of parents.',
+          concept:
+            'In multilevel inheritance, a child becomes the parent for another child. Every level can add or override behavior.',
+          blocks: [
+            {
+              label: 'Inheritance chain',
+              code: `class Person:
+    def speak(self):
+        print("Speaking")
+
+class Employee(Person):
+    def work(self):
+        print("Working")
+
+class Manager(Employee):
+    def manage(self):
+        print("Managing")
+
+m = Manager()
+m.speak()
+m.work()
+m.manage()`,
+            },
+          ],
+          takeaways: [
+            'Person -> Employee -> Manager is a multilevel chain.',
+            'A deeper child inherits behavior from all ancestors.',
+          ],
+        },
+        {
+          id: 'oops-polymorphism',
+          title: 'Polymorphism',
+          summary: 'The same operation can behave differently for different objects.',
+          concept:
+            'Polymorphism allows objects of different classes to respond to the same method call. Python can use method overriding and duck typing.',
+          blocks: [
+            {
+              label: 'Method overriding',
+              code: `class Animal:
+    def speak(self):
+        print("Some sound")
+
+class Dog(Animal):
+    def speak(self):
+        print("Woof")
+
+class Cat(Animal):
+    def speak(self):
+        print("Meow")
+
+for animal in (Dog(), Cat()):
+    animal.speak()`,
+            },
+            {
+              label: 'Duck typing',
+              code: `class Car:
+    def start(self):
+        print("Car started")
+
+class Bike:
+    def start(self):
+        print("Bike started")
+
+for vehicle in (Car(), Bike()):
+    vehicle.start()  # no shared parent required`,
+            },
+          ],
+          takeaways: [
+            'Overridden methods provide type-specific behavior.',
+            'Duck typing depends on available behavior, not a declared inheritance type.',
+          ],
+        },
+      ],
+    },
+    {
+      id: 'oops-special',
+      title: 'Special keywords and decorators',
+      topics: [
+        {
+          id: 'oops-public-private',
+          title: 'Public and private attributes',
+          summary: 'Python uses naming conventions to signal access levels.',
+          concept:
+            'A public attribute has a normal name such as name. One leading underscore marks a conventionally protected attribute. Two leading underscores trigger name mangling and are the conventional private form.',
+          blocks: [
+            {
+              label: 'Access conventions',
+              code: `class Student:
+    def __init__(self, name):
+        self.name = name          # public
+        self._rollno = 101        # protected by convention
+        self.__pin = "1234"       # private convention; mangled
+
+s = Student("Karan")
+print(s.name)
+print(s._rollno)
+# print(s.__pin) raises AttributeError
+print(s._Student__pin)        # mangled name, not truly blocked`,
+            },
+          ],
+          watchOut:
+            'Python does not enforce private access with hard language rules. __pin is rewritten to _ClassName__pin and can still be accessed if explicitly named.',
+          takeaways: [
+            'name: public.',
+            '_name: protected/intended for internal use.',
+            '__name: name-mangled/private convention.',
+          ],
+        },
+        {
+          id: 'oops-del',
+          title: 'del keyword',
+          summary: 'Delete a variable binding, object attribute or collection item.',
+          concept:
+            'del removes a name or item. If no references remain, Python may later reclaim the object through garbage collection.',
+          blocks: [
+            {
+              label: 'Delete names and items',
+              code: `student = {"name": "Karan", "marks": 92}
+
+del student["marks"]
+print(student)
+
+x = 10
+del x
+# print(x) -> NameError`,
+            },
+            {
+              label: 'Delete an attribute',
+              code: `class Student:
+    def __init__(self):
+        self.name = "Karan"
+
+s = Student()
+del s.name
+# print(s.name) -> AttributeError`,
+            },
+          ],
+          takeaways: [
+            'del name removes a variable binding.',
+            'del object.attribute removes an instance attribute.',
+            'del collection[key] removes an item.',
+          ],
+        },
+        {
+          id: 'oops-super',
+          title: 'super() method',
+          summary: 'Call the next implementation in the method resolution order.',
+          concept:
+            'super() is commonly used in __init__ or overridden methods to call parent behavior. It follows the MRO, making it especially useful with single and multiple inheritance.',
+          blocks: [
+            {
+              label: 'Call a parent constructor',
+              code: `class Person:
+    def __init__(self, name):
+        self.name = name
+
+class Student(Person):
+    def __init__(self, name, marks):
+        super().__init__(name)
+        self.marks = marks
+
+s = Student("Karan", 95)
+print(s.name, s.marks)`,
+            },
+            {
+              label: 'Call an overridden parent method',
+              code: `class Person:
+    def greet(self):
+        print("Hello")
+
+class Student(Person):
+    def greet(self):
+        super().greet()
+        print("I am a student")
+
+Student().greet()`,
+            },
+          ],
+          takeaways: [
+            'super().__init__(...) initializes inherited state.',
+            'super().method() calls the next parent implementation.',
+          ],
+        },
+        {
+          id: 'oops-class-method',
+          title: 'Class method: @classmethod',
+          summary: 'A class method receives the class as cls.',
+          concept:
+            '@classmethod binds the method to the class rather than an instance. Its first parameter is cls, and it can access or update class state.',
+          blocks: [
+            {
+              label: 'Track a class count',
+              code: `class Student:
+    count = 0
+
+    def __init__(self, name):
+        self.name = name
+        Student.count += 1
+
+    @classmethod
+    def get_count(cls):
+        return cls.count
+
+Student("Karan")
+Student("Arjun")
+print(Student.get_count())  # 2`,
+            },
+          ],
+          takeaways: [
+            '@classmethod receives cls.',
+            'It is useful for class state and alternative constructors.',
+          ],
+        },
+        {
+          id: 'oops-property',
+          title: 'Property decorator: @property',
+          summary: 'Expose a computed or controlled value with attribute syntax.',
+          concept:
+            '@property turns a getter method into a readable attribute. A matching @name.setter method allows assignment while keeping validation and encapsulation.',
+          blocks: [
+            {
+              label: 'Read-only property',
+              code: `class Circle:
+    def __init__(self, radius):
+        self.radius = radius
+
+    @property
+    def area(self):
+        return 3.14 * self.radius ** 2
+
+c = Circle(2)
+print(c.area)`,
+            },
+            {
+              label: 'Property with validation',
+              code: `class Student:
+    def __init__(self, marks):
+        self.marks = marks
+
+    @property
+    def marks(self):
+        return self._marks
+
+    @marks.setter
+    def marks(self, value):
+        if value < 0 or value > 100:
+            raise ValueError("marks must be from 0 to 100")
+        self._marks = value
+
+s = Student(95)
+s.marks = 98`,
+            },
+          ],
+          takeaways: [
+            '@property provides a getter.',
+            '@attribute.setter validates or transforms assignments.',
+          ],
+        },
+        {
+          id: 'oops-dunder',
+          title: 'Dunder functions',
+          summary: 'Special methods customize Python protocol behavior.',
+          concept:
+            'Dunder methods begin and end with two underscores. Python invokes them for built-in operations such as initialization, string conversion, length, indexing and arithmetic.',
+          blocks: [
+            {
+              label: 'Common dunder methods',
+              code: `class Book:
+    def __init__(self, title):
+        self.title = title
+
+    def __str__(self):
+        return f"Book: {self.title}"
+
+    def __len__(self):
+        return len(self.title)
+
+    def __eq__(self, other):
+        return isinstance(other, Book) and self.title == other.title
+
+b1 = Book("Python")
+b2 = Book("Python")
+
+print(str(b1))    # __str__
+print(len(b1))    # __len__
+print(b1 == b2)   # __eq__`,
+            },
+            {
+              label: 'Useful dunder protocols',
+              code: `__init__   object construction
+__str__    str(object)
+__repr__   developer-readable representation
+__len__    len(object)
+__eq__     ==
+__lt__     <
+__add__    +
+__getitem__ object[index]
+__call__   object()`,
+            },
+          ],
+          watchOut:
+            'Usually write normal expressions like len(obj), str(obj) or obj == other. Python calls the dunder implementation automatically.',
+          takeaways: [
+            'Dunder names use two underscores at both ends.',
+            'They integrate classes with Python syntax and built-in functions.',
+          ],
+        },
+      ],
+    },
+  ],
+}
+
 const gitTrack = {
   id: 'git',
   label: 'Git',
@@ -1044,7 +1740,7 @@ mongorestore --db school ./backup/school # restore the school database backup`,
 
 export const defaultLessons = {
   version: 1,
-  tracks: [sqlTrack, gitTrack, mongoTrack],
+  tracks: [sqlTrack, gitTrack, mongoTrack, oopsTrack],
 }
 
 // Flat helpers used across the UI -------------------------------------------
